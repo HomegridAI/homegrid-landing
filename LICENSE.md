@@ -1,6 +1,6 @@
 # Licence of this repository
 
-Copyright (c) 2026 the owner of HomeGrid. All rights reserved.
+Copyright (c) 2026 Autofoc.us LLC ("the owner"). All rights reserved.
 
 This covers the landing page in this repository only. HomeGrid itself, hgcode and the add-ons are in private repositories with their own licence.
 
