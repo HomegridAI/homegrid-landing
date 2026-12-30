@@ -15,6 +15,9 @@ h1{font-size:74px;line-height:1;letter-spacing:-.03em;font-weight:750;margin:64p
 .btn{width:260px;height:76px;border-radius:22px;background:var(--pane);color:var(--onpane);font-size:29px;font-weight:700;display:none;align-items:center;justify-content:center}
 .phone{width:320px;height:512px;padding:2px}.phone div{border:10px solid #0c0a07;border-radius:44px;background:#0c0a07;overflow:hidden;box-shadow:0 0 0 2px var(--ring);height:508px}.phone img{border-radius:34px}
 .num{width:320px;height:96px;border-top:5px solid var(--ink);font-size:72px;font-weight:750;line-height:1;padding-top:18px}
+.better{width:1200px;height:560px;background:var(--wall);color:var(--wallink);border-radius:36px;padding:52px 56px}
+.better h1{position:absolute;margin:0;width:450px;font-size:66px;line-height:1.02}
+.better ol{list-style:none;margin:0 0 0 520px;padding:0}.better li{border-top:4px solid;height:114px;padding-top:17px;font-size:32px;line-height:1.2;font-weight:560;letter-spacing:-.01em}
 </style>
 <div class="part hero"><div class="top"><svg viewBox="0 0 256 256"><rect width="256" height="256" rx="56" fill="var(--pane)"/><g fill="var(--wall)"><rect x="52" y="52" width="68" height="68" rx="14"/><rect x="136" y="52" width="68" height="68" rx="14"/><rect x="52" y="136" width="68" height="68" rx="14"/><rect x="136" y="136" width="68" height="68" rx="14"/></g></svg>HomeGrid<span class="tag">Private beta</span></div>
 <h1>Your own computer, running your home</h1><div class="lead">Calendar, reminders and lists on any screen, and AI agents that ask you before they act.</div>
@@ -23,8 +26,9 @@ h1{font-size:74px;line-height:1;letter-spacing:-.03em;font-weight:750;margin:64p
 <div class="part phone" id="home"><div><img data-src="phone-home"></div></div>
 <div class="part phone" id="ask"><div><img data-src="phone-ask"></div></div>
 <div class="part num"></div>
+<div class="part better"><h1>A step fails. Your agent repairs it for everyone</h1><ol><li>It finds the cause and fixes it in your fork</li><li>It proves the fix with tests and pictures, before and after</li><li>You read it and say yes</li><li>The owner merges it, and the next person gets the better step</li></ol></div>
 <script>
 const q=new URLSearchParams(location.search),t=q.get('theme'),p=q.get('part');if(t==='dark')document.documentElement.classList.add('dark');
 document.querySelectorAll('[data-src]').forEach(i=>i.src='../../site/img/'+i.dataset.src+'-'+t+'.webp');
-const e=document.querySelector(/^\d$/.test(p)?'.num':p==='hero'?'.hero':p==='install'?'.btn':'#'+p);e.style.display=p==='install'?'flex':'block';if(/^\d$/.test(p))e.textContent=p;
+const e=document.querySelector(/^\d$/.test(p)?'.num':p==='hero'||p==='better'?'.'+p:p==='install'?'.btn':'#'+p);e.style.display=p==='install'?'flex':'block';if(/^\d$/.test(p))e.textContent=p;
 </script>

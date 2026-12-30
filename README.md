@@ -55,15 +55,11 @@ HomeGrid is a home server you run yourself: the day's calendar, reminders and li
 
 Optional add-ons, such as the [screen on and off helper](https://github.com/HomegridAI/homegrid-screens), are separate repositories you can add later.
 
-```mermaid
-flowchart LR
-  A["You find a step<br>that does not work"] --> B["Your agent finds the cause<br>and fixes it in your fork"]
-  B --> C["It proves the fix:<br>before, after, tests, pictures"]
-  C --> D{"You say yes"}
-  D --> E["Pull request<br>tagged hgcode-direct"]
-  E --> F{"The owner decides"}
-  F --> G["The next person<br>gets the better step"]
-```
+## Better with every install
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/better-dark.png"><img src=".github/readme/better-light.png" width="100%" alt="A step fails. Your agent repairs it for everyone. It finds the cause and fixes it in your fork. It proves the fix with tests and pictures, before and after. You read it and say yes. The owner merges it, and the next person gets the better step."></picture>
+
+Nobody can push to the HomeGrid repositories but the owner. Every change arrives as a pull request from a fork, and one made by an agent is tagged **hgcode-direct**. New features come the same way: finished, tested and with pictures. [AGENTS.md](AGENTS.md) tells the agents how.
 
 ## What you need
 
