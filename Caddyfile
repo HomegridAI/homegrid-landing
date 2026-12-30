@@ -1,0 +1,13 @@
+{
+	admin off
+	auto_https off
+}
+:8080 {
+	root * /srv
+	encode zstd gzip
+	header X-Robots-Tag "noindex, nofollow"
+	header Content-Security-Policy "default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+	header /img/* Cache-Control "public, max-age=86400"
+	header /font/* Cache-Control "public, max-age=2592000"
+	file_server
+}

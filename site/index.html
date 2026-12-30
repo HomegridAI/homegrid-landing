@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!--
+  Landing page for https://hg.n8.wtf. This file plus img/ and font/. Nothing is loaded from other sites.
+  Font: Geist, The Geist Project Authors, SIL Open Font License 1.1 (font/LICENSE.txt).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>HomeGrid private beta</title>
+<meta name="description" content="A home server you run on your own computer. Invite-only beta.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23f59e0b'/%3E%3Cpath fill='%23171412' d='M152 128h64a24 24 0 0 1 24 24v88H128v-88a24 24 0 0 1 24-24zM272 128h88a24 24 0 0 1 24 24v88H272zM128 272h112v112h-88a24 24 0 0 1-24-24zM272 272h112v88a24 24 0 0 1-24 24h-88z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Geist;src:url(font/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#faf8f5,#14110d);--ink:light-dark(#17140f,#f6efe4);--mute:light-dark(#5d564b,#b9ae9d);--line:light-dark(#ddd5c8,#3b342a);
+--link:light-dark(#8a4b00,#ffb938);--wall:light-dark(#f59e0b,#1b1610);--wallink:light-dark(#17140f,#fbf3e4);
+--pane:light-dark(#17140f,#f59e0b);--onpane:light-dark(#fff3d6,#17140f);--band:light-dark(#f3e6cd,#221b11)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto}.band{padding:clamp(56px,8vw,104px) max(5vw,20px)}
+h1,h2,h3{margin:0;letter-spacing:-.028em;text-wrap:balance}
+h1{font-size:clamp(40px,5vw,72px);line-height:1;font-weight:750}
+h2{font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:720}
+h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;font-weight:680}
+p{margin:0;max-width:60ch;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:3px}
+img{display:block;width:100%;height:auto}
+code{font:.93em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--focus,var(--link));outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--bg);color:var(--ink);padding:12px;z-index:9}.skip:focus{left:12px}
+header{background:var(--wall);color:var(--wallink);--focus:var(--wallink);padding:0 max(5vw,20px) clamp(48px,6vw,80px)}
+.top{display:flex;align-items:center;gap:10px;padding:20px 0;font-weight:720;font-size:21px}
+.top svg{width:30px;height:30px}
+.tag{margin-left:auto;font-size:14px;font-weight:650;border:2px solid currentColor;border-radius:20px;padding:3px 12px}
+.open{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,72px);align-items:center;padding-top:24px}
+.lead{font-size:clamp(18px,1.5vw,21px);margin-top:20px;max-width:38ch}
+.get{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 36px;border-radius:16px;background:var(--pane);color:var(--onpane);font-weight:700;font-size:20px;text-decoration:none}
+.btn:hover{text-decoration:underline}
+.note{flex:1 1 260px;font-size:15px;line-height:1.45}.note a{color:inherit}
+.shots{position:relative;padding-bottom:40px}
+.tab{border:12px solid #0c0a07;border-radius:28px;background:#0c0a07;overflow:hidden}.tab img{border-radius:17px}
+.mob{position:absolute;left:-24px;bottom:0;width:28%;border:8px solid #0c0a07;border-radius:30px;background:#0c0a07;overflow:hidden}.mob img{border-radius:22px;aspect-ratio:62/100;object-fit:cover;object-position:top}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px);margin-top:44px}
+.pair p{margin-top:12px}
+.phone{max-width:300px;margin:28px auto 0;border:9px solid #0c0a07;border-radius:40px;background:#0c0a07;overflow:hidden;box-shadow:0 0 0 2px light-dark(transparent,#9a8562)}.phone img{border-radius:30px}
+.small{font-size:15px;color:var(--mute);margin-top:40px}
+.alt{background:var(--band)}
+ol.steps{list-style:none;counter-reset:s;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+ol.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:16px}
+ol.steps li::before{content:counter(s);display:block;font-size:48px;font-weight:750;line-height:1;margin-bottom:10px}
+ol.steps p{margin-top:10px}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px)}
+.lists ul{list-style:none;margin:24px 0 0;padding:0}.lists li{padding:14px 0;border-top:1px solid var(--line)}
+footer{padding:32px max(5vw,20px) 44px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+@media(max-width:900px){
+.open,.pair,.lists,ol.steps{grid-template-columns:minmax(0,1fr)}
+.mob{left:0;width:34%}.btn{flex:1 1 100%}.note{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header><div class="in">
+<div class="top"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--pane)"/><g fill="var(--wall)"><rect x="52" y="52" width="68" height="68" rx="14"/><rect x="136" y="52" width="68" height="68" rx="14"/><rect x="52" y="136" width="68" height="68" rx="14"/><rect x="136" y="136" width="68" height="68" rx="14"/></g></svg>HomeGrid<span class="tag">Private beta</span></div>
+<div class="open">
+<div>
+<h1>Your own computer, running your home</h1>
+<p class="lead">HomeGrid is a home server you run yourself: the day's calendar, reminders and lists on any screen, and AI agents that ask you before they act.</p>
+<div class="get">
+<a class="btn" href="https://github.com/HomegridAI/hgcode" rel="noreferrer">Install</a>
+<p class="note">Invite-only beta. GitHub shows "not found" until you are signed in with the invited account. To ask for access, talk to the person who told you about it.</p>
+</div>
+</div>
+<div class="shots">
+<div class="tab"><picture><source media="(prefers-color-scheme:dark)" srcset="img/wall-home-dark.webp"><img src="img/wall-home-light.webp" width="1800" height="1005" alt="HomeGrid on a wide screen: Good afternoon, Sam. Weather, lentil soup tonight, a calendar with a piano lesson at five, light switches and reminders."></picture></div>
+<div class="mob"><picture><source media="(prefers-color-scheme:dark)" srcset="img/phone-home-dark.webp"><img src="img/phone-home-light.webp" width="660" height="1083" alt="HomeGrid on a phone: an agent has a question, and below it a to-do list."></picture></div>
+</div>
+</div>
+</div></header>
+
+<main id="main">
+<section class="band"><div class="in">
+<h2>What it does</h2>
+<div class="pair">
+<div>
+<h3>The day, on the screens you have</h3>
+<p>Calendar, reminders, to-do lists and the meal plan, in a web browser. Lights and plugs too, with Home Assistant, which is optional.</p>
+<div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="img/phone-home-dark.webp"><img src="img/phone-home-light.webp" width="660" height="1083" loading="lazy" alt="Home screen on a phone with one thing that needs you and four tasks, such as returning library books."></picture></div>
+</div>
+<div>
+<h3>Agents that ask first</h3>
+<p>Agents on your computers can write to each other through HomeGrid. When one needs your decision, the question appears on your screen and you answer with a tap.</p>
+<div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="img/phone-ask-dark.webp"><img src="img/phone-ask-light.webp" width="660" height="1083" loading="lazy" alt="A question from the agent called photos: I found 214 duplicate photos. May I move them to a folder called Duplicates? Buttons: Yes, move them. No, leave them. Other."></picture></div>
+</div>
+</div>
+<p class="small">The screens are from the app. Sam, the plans and the messages are made up.</p>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Three steps</h2>
+<ol class="steps">
+<li><h3>Install hgcode</h3><p>Fork hgcode, clone your fork and run one install command. hgcode is the agent program that sets up everything else.</p></li>
+<li><h3>Set up your server</h3><p>Fork HomeGrid, start hgcode in that folder and paste the setup prompt. Your agent checks the computer, asks before every install and brings HomeGrid up with Docker. You type passwords and codes yourself.</p></li>
+<li><h3>Make it yours</h3><p>Change what you like in your fork. Send back what would help others.</p></li>
+</ol>
+<p class="small">Optional add-ons, such as the screen on and off helper, are separate repositories you can add later.</p>
+</div></section>
+
+<section class="band"><div class="in lists">
+<div>
+<h2>What you need</h2>
+<ul>
+<li>An invitation and a GitHub account.</li>
+<li>Git, the GitHub CLI and Node.js 20 or newer, for hgcode.</li>
+<li>A computer that can stay on, with macOS, Windows or Linux, and Docker.</li>
+<li>For the agent: Claude Code with your own account, or a model on your own computer.</li>
+<li>To reach it away from home: Tailscale, with an account.</li>
+</ul>
+</div>
+<div>
+<h2>Know before you ask</h2>
+<ul>
+<li>It is a beta. The Docker setup is new, and you should expect rough edges.</li>
+<li>It is private and not open source. You may use and change it at home, not sell it or pass it on.</li>
+<li>At home it speaks plain HTTP. Keep it on networks you trust, and never open a port in your router for it.</li>
+<li>There is no warranty. Keep backups.</li>
+</ul>
+</div>
+</div></section>
+</main>
+
+<footer><div class="in"><p>HomeGrid. Invite-only private beta. This page uses no cookies, trackers or outside files.</p></div></footer>
+</body>
+</html>
