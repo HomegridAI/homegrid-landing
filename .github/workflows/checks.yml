@@ -1,15 +1,40 @@
 name: checks
+
 on:
   pull_request:
   push:
     branches: [main]
+
 permissions:
   contents: read
+
 jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0, persist-credentials: false }
-      - name: Private details and AI co-author lines
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Private details and AI co-author lines (pull request)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Run the scanner as it is on the target branch, so a pull request cannot switch its own check off.
+          if git show "$BASE:tools/check-private.mjs" > "$RUNNER_TEMP/check-private.mjs" 2>/dev/null; then
+            tool="$RUNNER_TEMP/check-private.mjs"
+          else
+            tool=tools/check-private.mjs
+          fi
+          node "$tool" --root "$GITHUB_WORKSPACE" --commits "$BASE..$HEAD"
+
+      - name: Private details and AI co-author lines (main)
+        if: github.event_name == 'push'
         run: node tools/check-private.mjs --commits HEAD
+
+
+      - name: The pull request check itself
+        run: node --test .github/scripts/check-pr.test.mjs

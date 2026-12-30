@@ -1,0 +1,22 @@
+name: pull request
+# Runs the version of this check that is on main, never code from the pull request: it only reads the text and the list of files.
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: node .github/scripts/check-pr.mjs --github
+        env:
+          GH_TOKEN: ${{ github.token }}

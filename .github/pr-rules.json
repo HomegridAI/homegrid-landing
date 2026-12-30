@@ -1,0 +1,1 @@
+{ "ui": ["^site/"], "bones": ["^AGENTS\\.md$", "^\\.github/", "^tools/check-private", "^Caddyfile$"], "code": ["\\.(m?js|sh)$"], "tests": ["\\.test\\.m?js$"], "install": ["^README\\.md$", "^deploy\\.sh$"] }
