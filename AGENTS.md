@@ -74,3 +74,5 @@ Use `sam`, `studio-mac`, `192.0.2.10`. Run `node tools/check-private.mjs` and re
 
 - One page, `site/index.html`. No scripts, no outside files. Publishing is the owner's step.
 - Check it at 390 and 1280 px, light and dark, by keyboard, and with reduced motion.
+- This repository is public. Whatever you commit, write or upload here can be seen by everyone, for good. The other three are private: never quote their code, issues or pull requests here.
+- `README.md` looks like the page. Change both together; `sh tools/readme/build.sh` redraws its pictures.

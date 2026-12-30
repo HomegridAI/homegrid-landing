@@ -1,28 +1,111 @@
-# HomeGrid landing page
+<div align="center">
 
-The page at https://hg.n8.wtf: plain HTML, own pictures and one own font. No scripts, no trackers, no build step.
+<a href="https://hg.n8.wtf"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.png"><img src=".github/readme/hero-light.png" width="100%" alt="HomeGrid, private beta. Your own computer, running your home. Calendar, reminders and lists on any screen, and AI agents that ask you before they act. Beside it: HomeGrid on a wide screen and on a phone."></picture></a>
 
-| Folder or file | What it is |
+<br><br>
+
+<a href="https://github.com/HomegridAI/hgcode"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/install-dark.png"><img src=".github/readme/install-light.png" width="260" alt="Install"></picture></a>
+
+<b><a href="https://hg.n8.wtf">See the page</a></b> &nbsp;·&nbsp; <b><a href="#three-steps">Three steps</a></b> &nbsp;·&nbsp; <b><a href="#what-you-need">What you need</a></b> &nbsp;·&nbsp; <b><a href="#this-repository">This repository</a></b>
+
+</div>
+
+HomeGrid is a home server you run yourself: the day's calendar, reminders and lists on any screen, and AI agents that ask you before they act.
+
+> [!NOTE]
+> **Invite-only beta.** Only this page is public. The Install button leads to a private repository: GitHub shows "not found" until you are signed in with the invited account. To ask for access, talk to the person who told you about it.
+
+## What it does
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3>The day, on the screens you have</h3>
+<p>Calendar, reminders, to-do lists and the meal plan, in a web browser. Lights and plugs too, with Home Assistant, which is optional.</p>
+</td>
+<td width="50%" valign="top">
+<h3>Agents that ask first</h3>
+<p>Agents on your computers can write to each other through HomeGrid. When one needs your decision, the question appears on your screen and you answer with a tap.</p>
+</td>
+</tr>
+<tr>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/home-dark.png"><img src=".github/readme/home-light.png" width="320" alt="Home screen on a phone with one thing that needs you and four tasks, such as returning library books."></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/ask-dark.png"><img src=".github/readme/ask-light.png" width="320" alt="A question from the agent called photos: I found 214 duplicate photos. May I move them to a folder called Duplicates? Buttons: Yes, move them. No, leave them. Other."></picture></td>
+</tr>
+</table>
+
+<sub>The screens are from the app. Sam, the plans and the messages are made up.</sub>
+
+## Three steps
+
+<table>
+<tr>
+<td width="122" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/1-dark.png"><img src=".github/readme/1-light.png" width="96" alt="1"></picture></td>
+<td valign="top"><h3>Install hgcode</h3><p>Fork <a href="https://github.com/HomegridAI/hgcode">hgcode</a>, clone your fork and run one install command. hgcode is the agent program that sets up everything else.</p></td>
+</tr>
+<tr>
+<td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/2-dark.png"><img src=".github/readme/2-light.png" width="96" alt="2"></picture></td>
+<td valign="top"><h3>Set up your server</h3><p>Fork <a href="https://github.com/HomegridAI/homegrid">HomeGrid</a>, start hgcode in that folder and paste the setup prompt. Your agent checks the computer, asks before every install and brings HomeGrid up with Docker. You type passwords and codes yourself.</p></td>
+</tr>
+<tr>
+<td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/3-dark.png"><img src=".github/readme/3-light.png" width="96" alt="3"></picture></td>
+<td valign="top"><h3>Make it yours</h3><p>Change what you like in your fork. Send back what would help others.</p></td>
+</tr>
+</table>
+
+Optional add-ons, such as the [screen on and off helper](https://github.com/HomegridAI/homegrid-screens), are separate repositories you can add later.
+
+```mermaid
+flowchart LR
+  A["You find a step<br>that does not work"] --> B["Your agent finds the cause<br>and fixes it in your fork"]
+  B --> C["It proves the fix:<br>before, after, tests, pictures"]
+  C --> D{"You say yes"}
+  D --> E["Pull request<br>tagged hgcode-direct"]
+  E --> F{"The owner decides"}
+  F --> G["The next person<br>gets the better step"]
+```
+
+## What you need
+
+- An invitation and a GitHub account.
+- Git, the GitHub CLI and Node.js 20 or newer, for hgcode.
+- A computer that can stay on, with macOS, Windows or Linux, and Docker.
+- For the agent: Claude Code with your own account, or a model on your own computer.
+- To reach it away from home: Tailscale, with an account.
+
+## Know before you ask
+
+- It is a beta. The Docker setup is new, and you should expect rough edges.
+- It is private and not open source. You may use and change it at home, not sell it or pass it on.
+- At home it speaks plain HTTP. Keep it on networks you trust, and never open a port in your router for it.
+- There is no warranty. Keep backups.
+
+---
+
+## This repository
+
+It holds the page at **[hg.n8.wtf](https://hg.n8.wtf)** and nothing else: plain HTML, its own pictures and one font. No scripts, cookies, trackers or build step.
+
+| Where | What it is |
 |---|---|
-| `site/` | Everything that is published. The page is `site/index.html` |
-| `Caddyfile` | How the page is served, with its security headers |
-| `deploy.sh` | Puts `site/` on the server and checks that the page is the new one |
+| [`site/`](site) | Everything that is published. The page is `site/index.html` |
+| [`Caddyfile`](Caddyfile) | How the page is served, with its security headers |
+| [`deploy.sh`](deploy.sh) | Puts `site/` on the server and checks that the page is the new one |
+| [`tools/readme/`](tools/readme) | Draws the pictures you see above, light and dark |
+| [`AGENTS.md`](AGENTS.md) | How an agent finds, proves and offers a change |
 
-## Look at it
+**Look at it.** Open `site/index.html` in a browser.
 
-Open `site/index.html` in a browser.
+**Change it.** Fork it, make one change, prove it with pictures before and after, and send a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps. No commit may carry an AI co-author line, such as `Co-Authored-By: Claude`.
 
-## Publish
+**Publish it.** The owner does this; the server keeps the version from before, and the script says how to go back.
 
 ```sh
 LANDING_SSH=user@server LANDING_URL=https://hg.n8.wtf sh deploy.sh
 ```
 
-The server keeps the version from before in `backup/`. The script says how to go back.
+**Redraw the pictures** after the page or the app changed: `sh tools/readme/build.sh` (needs Chrome).
 
-## Rules
+**Rules for the page.** The Install button opens the hgcode repository. Pictures show invented people and plans only. Say only what works, and change this README with the page.
 
-- The Install button opens https://github.com/HomegridAI/hgcode.
-- Pictures show invented people and plans only.
-- Say only what works. Update the page when the install steps change.
-- No commit may carry an AI co-author line, such as `Co-Authored-By: Claude`.
+<sub>All rights reserved; you may fork this repository to propose a change. See [LICENSE.md](LICENSE.md). The Geist font has its [own licence](site/font/LICENSE.txt).</sub>

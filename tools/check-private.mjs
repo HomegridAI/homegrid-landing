@@ -55,8 +55,8 @@ const RULES = [
   },
   {
     name: 'tailnet-name',
-    about: 'tailnet domain or tailnet machine id',
-    re: /\.ts\.net\b|\btail[0-9a-f]{6}\b/g,
+    about: 'tailnet machine id (tailXXXXXX) or a name under one; the bare public suffix .ts.net is not private',
+    re: /\btail[0-9a-f]{6}\b|\.tail[0-9a-f]{6}\.ts\.net\b/g,
   },
   {
     name: 'mac-address',

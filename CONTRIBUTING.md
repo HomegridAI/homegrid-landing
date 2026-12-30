@@ -1,34 +1,31 @@
-# The pilot programme
+# Change this page
 
-You are one of a few invited testers. You help most by letting your agent repair what does not work and send the repair back.
+This repository is public: anyone can read it, fork it and send a pull request. **Everything you write or upload here can be seen by everyone.** HomeGrid itself is an invite-only beta in private repositories, which have their own version of this text.
 
-This text is the same in all three HomeGrid repositories: [hgcode](https://github.com/HomegridAI/hgcode), [homegrid](https://github.com/HomegridAI/homegrid) and [homegrid-screens](https://github.com/HomegridAI/homegrid-screens). Your right to use the code, and what happens to what you send back, are in `LICENSE.md`, which is the same in all three. Everyone invited can read the issues and pull requests in them.
-
-Where this text says `REPO`, use the name of the repository you are working in.
+Your right to use what is here, and what happens to what you send back, are in [LICENSE.md](LICENSE.md).
 
 ## How it gets better
 
-HomeGrid improves through the agents that use it. When a step does not work for you, your agent finds out why, fixes it, proves the fix, and offers it back as a pull request, after you said yes. The next tester then gets the better step. [AGENTS.md](AGENTS.md) in each repository tells agents how; you can simply say:
+HomeGrid improves through the agents that use it. When a step does not work for you, your agent finds out why, fixes it, proves the fix, and offers it back as a pull request, after you said yes. The next person then gets the better step. [AGENTS.md](AGENTS.md) tells agents how; you can simply say:
 
 > Read AGENTS.md. This did not work: (what happened). Find the cause, fix it in my fork, prove it, and show me the pull request before you send it.
 
-You have view-only access to the HomegridAI repositories. Nobody but the owner can change them directly; everything arrives as a pull request.
+Nobody but the owner can change this repository directly; everything arrives as a pull request.
 
 ## What to send
 
 | You have | Send |
 |---|---|
-| An install step that failed, and a fix | A pull request, kind `install-fix`, with a note in `docs/install-fixes/` that says why |
-| A repair in the program | A pull request, kind `fix`, with a test |
-| A new feature, **finished and tested** | A pull request, kind `feature`, with tests, documentation and pictures |
+| A repair to the page or its scripts | A pull request, kind `fix`, with pictures before and after |
+| Something new, **finished and tested** | A pull request, kind `feature`, with pictures |
 | A problem you could not solve | An issue |
 | An idea without code | Build it in your fork first. There is no wish list |
-| A security problem | Not here: see [docs/SECURITY.md](https://github.com/HomegridAI/homegrid/blob/main/docs/SECURITY.md) |
+| A security problem | Privately: [report it here](https://github.com/HomegridAI/homegrid-landing/security/advisories/new) |
 
 ## Send a pull request
 
 1. Fork the repository (once) and clone your fork.
-2. Bring your fork up to date: `gh repo sync YOUR-NAME/REPO`, then `git pull` on your `main`.
+2. Bring your fork up to date: `gh repo sync YOUR-NAME/homegrid-landing`, then `git pull` on your `main`.
 3. Make a branch: `git switch -c hgcode/short-name`. One change per branch.
 4. Make the change and prove it: before and after, a new test for program code, all tests, and pictures of anything people see. "Tested means" in AGENTS.md is the standard for everybody.
 5. Check it: `node tools/check-private.mjs`, and `node .github/scripts/check-pr.mjs --body pr.md` for the text.

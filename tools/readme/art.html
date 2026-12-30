@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Pictures for README.md</title>
+<style>
+@font-face{font-family:Geist;src:url(../../site/font/geist.woff2) format("woff2");font-weight:100 900}
+:root{--ink:#17140f;--wall:#f59e0b;--wallink:#17140f;--pane:#17140f;--onpane:#fff3d6;--ring:transparent}
+:root.dark{--ink:#f6efe4;--wall:#1b1610;--wallink:#fbf3e4;--pane:#f59e0b;--onpane:#17140f;--ring:#9a8562}
+*{box-sizing:border-box}body{margin:0;background:transparent;font-family:Geist,sans-serif;color:var(--ink)}
+.part{display:none}
+.hero{width:1200px;height:600px;background:var(--wall);color:var(--wallink);border-radius:36px;padding:44px 56px;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;gap:14px;font-weight:720;font-size:28px}.top svg{width:42px}
+.tag{margin-left:auto;font-size:18px;font-weight:650;border:2px solid;border-radius:24px;padding:5px 16px}
+h1{font-size:74px;line-height:1;letter-spacing:-.03em;font-weight:750;margin:64px 0 0;width:440px}
+.lead{font-size:23px;line-height:1.45;width:430px;margin-top:26px}
+.tab{position:absolute;left:560px;top:128px;width:660px;border:13px solid #0c0a07;border-radius:32px;background:#0c0a07;overflow:hidden}.tab img,.mob img,.phone img{display:block;width:100%}.tab img{border-radius:20px}
+.mob{position:absolute;left:520px;top:262px;width:190px;height:300px;border:9px solid #0c0a07;border-radius:34px;background:#0c0a07;overflow:hidden}.mob img{border-radius:25px}
+.btn{width:260px;height:76px;border-radius:22px;background:var(--pane);color:var(--onpane);font-size:29px;font-weight:700;display:none;align-items:center;justify-content:center}
+.phone{width:320px;height:512px;padding:2px}.phone div{border:10px solid #0c0a07;border-radius:44px;background:#0c0a07;overflow:hidden;box-shadow:0 0 0 2px var(--ring);height:508px}.phone img{border-radius:34px}
+.num{width:320px;height:96px;border-top:5px solid var(--ink);font-size:72px;font-weight:750;line-height:1;padding-top:18px}
+</style>
+<div class="part hero"><div class="top"><svg viewBox="0 0 256 256"><rect width="256" height="256" rx="56" fill="var(--pane)"/><g fill="var(--wall)"><rect x="52" y="52" width="68" height="68" rx="14"/><rect x="136" y="52" width="68" height="68" rx="14"/><rect x="52" y="136" width="68" height="68" rx="14"/><rect x="136" y="136" width="68" height="68" rx="14"/></g></svg>HomeGrid<span class="tag">Private beta</span></div>
+<h1>Your own computer, running your home</h1><div class="lead">Calendar, reminders and lists on any screen, and AI agents that ask you before they act.</div>
+<div class="tab"><img data-src="wall-home"></div><div class="mob"><img data-src="phone-home"></div></div>
+<div class="part btn">Install</div>
+<div class="part phone" id="home"><div><img data-src="phone-home"></div></div>
+<div class="part phone" id="ask"><div><img data-src="phone-ask"></div></div>
+<div class="part num"></div>
+<script>
+const q=new URLSearchParams(location.search),t=q.get('theme'),p=q.get('part');if(t==='dark')document.documentElement.classList.add('dark');
+document.querySelectorAll('[data-src]').forEach(i=>i.src='../../site/img/'+i.dataset.src+'-'+t+'.webp');
+const e=document.querySelector(/^\d$/.test(p)?'.num':p==='hero'?'.hero':p==='install'?'.btn':'#'+p);e.style.display=p==='install'?'flex':'block';if(/^\d$/.test(p))e.textContent=p;
+</script>

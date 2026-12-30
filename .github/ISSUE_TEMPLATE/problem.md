@@ -1,9 +1,9 @@
 ---
 name: Something does not work, and I could not fix it
-about: Where you got stuck. If your agent found a fix, send that as a pull request instead.
+about: Something wrong on the page or in this repository. If your agent found a fix, send that as a pull request instead.
 ---
-<!-- Everyone invited can read this. No passwords, codes, keys, addresses, computer names or family details.
-     A security problem does not go here: write to the person who invited you.
+<!-- This is public: everyone can read it. No passwords, codes, keys, addresses, computer names or family details.
+     A security problem does not go here: use "Report a vulnerability" on the Security tab.
      New features are not collected here: they come as a finished, tested pull request (AGENTS.md). -->
 
 **Step or screen:**
