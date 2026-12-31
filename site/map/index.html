@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<!--
+  How HomeGrid works, for https://hg.n8.wtf/map/. No scripts: the stories are radio buttons, the pictures are drawn in this file.
+  Font: Geist, The Geist Project Authors, SIL Open Font License 1.1 (../font/LICENSE.txt).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>How HomeGrid works</title>
+<meta name="description" content="Four everyday moments with HomeGrid, and who may do what.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23f59e0b'/%3E%3Cpath fill='%23171412' d='M152 128h64a24 24 0 0 1 24 24v88H128v-88a24 24 0 0 1 24-24zM272 128h88a24 24 0 0 1 24 24v88H272zM128 272h112v112h-88a24 24 0 0 1-24-24zM272 272h112v88a24 24 0 0 1-24 24h-88z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Geist;src:url(../font/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#faf8f5,#14110d);--ink:light-dark(#17140f,#f6efe4);--mute:light-dark(#5d564b,#b9ae9d);--line:light-dark(#ddd5c8,#3b342a);
+--link:light-dark(#8a4b00,#ffb938);--wall:light-dark(#f59e0b,#1b1610);--wallink:light-dark(#17140f,#fbf3e4);
+--pane:light-dark(#17140f,#f59e0b);--onpane:light-dark(#fff3d6,#17140f);--band:light-dark(#f3e6cd,#221b11);--card:light-dark(#fffdf9,#1f1a13)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto}.band{padding:clamp(56px,8vw,104px) max(5vw,20px)}
+h1,h2,h3{margin:0;letter-spacing:-.028em;text-wrap:balance}
+h1{font-size:clamp(40px,5vw,72px);line-height:1;font-weight:750}
+h2{font-size:clamp(32px,4vw,52px);line-height:1.04;font-weight:720}
+h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;font-weight:680}
+p{margin:0;max-width:60ch;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:3px}
+img{display:block;width:100%;height:auto}
+code{font:.93em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--focus,var(--link));outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--bg);color:var(--ink);padding:12px;z-index:9}.skip:focus{left:12px}
+header{background:var(--wall);color:var(--wallink);--focus:var(--wallink);padding:0 max(5vw,20px) clamp(48px,6vw,80px)}
+.top{display:flex;align-items:center;gap:10px;padding:20px 0;font-weight:720;font-size:21px}
+.top svg{width:30px;height:30px}
+.tag{margin-left:10px;white-space:nowrap;font-size:14px;font-weight:650;border:2px solid currentColor;border-radius:20px;padding:3px 12px}
+.lead{font-size:clamp(18px,1.5vw,21px);margin-top:20px;max-width:38ch}
+.small{font-size:15px;color:var(--mute);margin-top:40px}
+.alt{background:var(--band)}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px)}
+.lists ul{list-style:none;margin:24px 0 0;padding:0}.lists li{padding:14px 0;border-top:1px solid var(--line)}
+footer{padding:32px max(5vw,20px) 44px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.tag{margin-left:auto}.top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}.top a:hover{text-decoration:underline}
+header h1{max-width:15ch;padding-top:20px}header .lead{max-width:56ch}
+.pick{border:0;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pick legend{padding:0;margin-bottom:14px;color:var(--mute)}
+.pick label{position:relative;display:flex;align-items:center;min-height:68px;padding:12px 18px;border:2px solid var(--line);border-radius:16px;font-weight:650;line-height:1.25;cursor:pointer}
+.pick label:hover{border-color:var(--ink)}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick label:has(:checked){background:var(--pane);color:var(--onpane);border-color:var(--pane)}
+.pick label:has(:focus-visible){outline:3px solid var(--link);outline-offset:3px}
+.story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:40px}
+.stories:not(:has(#s1:checked)) .a1,.stories:not(:has(#s2:checked)) .a2,.stories:not(:has(#s3:checked)) .a3,.stories:not(:has(#s4:checked)) .a4{display:none}
+.map{display:block;width:100%;height:auto}
+.map text{font:650 22px Geist,system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.house{fill:var(--card);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.box{fill:var(--bg);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.off{opacity:.5}
+.amber{fill:#f59e0b;stroke:var(--ink);stroke-width:4}.dark{fill:#17140f}
+.map .in-amber{fill:#17140f}
+.way{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.thin{fill:none;stroke:var(--mute);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 11}
+.tip{fill:var(--ink)}
+.dot circle{fill:var(--pane);stroke:var(--card);stroke-width:4}.map .dot text{fill:var(--onpane);font-weight:750}
+.story ol{list-style:none;counter-reset:n;margin:20px 0 0;padding:0}
+.story ol li{counter-increment:n;position:relative;padding:0 0 16px 50px;min-height:50px}
+.story ol li::before{content:counter(n);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--pane);color:var(--onpane);font-weight:750;display:grid;place-items:center}
+.aside{font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.whole{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:36px}
+dl{margin:0}dt{font-weight:680;font-size:20px;border-top:1px solid var(--line);padding-top:14px}dd{margin:4px 0 16px}
+.alt{--line:light-dark(#d9c7a3,#4a3d29)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.three>div{border-top:3px solid var(--ink);padding-top:16px}
+.three ul{margin:14px 0 0;padding:0 0 0 20px}.three li{margin:0 0 10px}
+.intro{margin-top:16px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;font-size:19px;padding:17px 0}summary:hover{text-decoration:underline;text-underline-offset:3px}
+details p{padding:0 0 20px 20px;max-width:66ch}
+.fold{margin-top:32px}
+.back{display:inline-block;font-weight:650;padding:12px 0}
+@media(max-width:900px){
+.story,.whole,.lists,.three{grid-template-columns:minmax(0,1fr)}
+.pick{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pick label{padding:10px 14px;font-size:16px}
+.story{margin-top:28px;align-items:start}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header><div class="in">
+<div class="top"><a href="../"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--pane)"/><g fill="var(--wall)"><rect x="52" y="52" width="68" height="68" rx="14"/><rect x="136" y="52" width="68" height="68" rx="14"/><rect x="52" y="136" width="68" height="68" rx="14"/><rect x="136" y="136" width="68" height="68" rx="14"/></g></svg>HomeGrid</a><span class="tag">Private beta</span></div>
+<h1>How HomeGrid works</h1>
+<p class="lead">HomeGrid is a web page that runs on a computer in your home. Agents, which are AI programs that can do work on a computer, use it to reach you and each other.</p>
+</div></header>
+
+<main id="main">
+<section class="band"><div class="in stories">
+<h2>Four everyday moments</h2>
+<fieldset class="pick"><legend>Pick one and follow the numbers.</legend>
+<label><input type="radio" name="story" id="s1" checked>An agent needs your yes</label>
+<label><input type="radio" name="story" id="s2">You ask from your phone</label>
+<label><input type="radio" name="story" id="s3">One agent hands work to another</label>
+<label><input type="radio" name="story" id="s4">You are away from home</label>
+</fieldset>
+
+<article class="story a1">
+<svg class="map" viewBox="0 0 560 476" role="img" aria-label="An agent called photos on a computer sends its question to HomeGrid. HomeGrid shows it on your phone. Your yes goes back the same way."><path class="house" d="M140 172 346 34 552 172V462H140z"/><g transform="translate(70 92)" class="off"><path class="box" d="M-34 30a24 24 0 0 1-2-48 34 34 0 0 1 64-6 27 27 0 0 1 8 54z"/><text y="60">AI company</text></g><g transform="translate(192 330)"><rect class="amber" x="-27" y="-48" width="54" height="96" rx="12"/><path class="dark" d="M-8 33h16v4h-16z"/><text y="78">You</text></g><g transform="translate(318 330)"><rect class="amber" x="-44" y="-44" width="88" height="88" rx="20"/><rect x="-26" y="-26" width="22" height="22" rx="5" fill="#17140f"/><rect x="-26" y="4" width="22" height="22" rx="5" fill="#17140f"/><rect x="4" y="-26" width="22" height="22" rx="5" fill="#17140f"/><rect x="4" y="4" width="22" height="22" rx="5" fill="#17140f"/><text y="72">HomeGrid</text></g><g transform="translate(482 226)"><path class="way" d="M-24 52h48M0 40v12"/><rect class="amber" x="-54" y="-36" width="108" height="76" rx="10"/><text class="in-amber" y="9">photos</text></g><g transform="translate(482 384)" class="off"><path class="way" d="M-24 52h48M0 40v12"/><rect class="box" x="-54" y="-36" width="108" height="76" rx="10"/><text  y="9">garden</text></g><path class="way" d="M424 212Q322 206 318 276"/><path class="tip" transform="translate(318 282) rotate(91)" d="M2 0-17-10v20z"/><path class="way" d="M270 316H228"/><path class="tip" transform="translate(224 316) rotate(180)" d="M2 0-17-10v20z"/><path class="way" d="M223 348H264"/><path class="tip" transform="translate(270 348) rotate(0)" d="M2 0-17-10v20z"/><path class="way" d="M366 312Q392 300 412 268"/><path class="tip" transform="translate(416 262) rotate(-56)" d="M2 0-17-10v20z"/><g class="dot" transform="translate(482 180)"><circle r="19"/><text y="8">1</text></g><g class="dot" transform="translate(342 226)"><circle r="19"/><text y="8">2</text></g><g class="dot" transform="translate(247 288)"><circle r="19"/><text y="8">3</text></g><g class="dot" transform="translate(398 292)"><circle r="19"/><text y="8">4</text></g></svg>
+<div>
+<h3>An agent needs your yes</h3>
+<ol>
+<li>An agent called photos has found 214 duplicates and wants to move them. It may not do that alone, so it stops.</li>
+<li>Its question goes to HomeGrid.</li>
+<li>It appears on your phone, under Needs you. You read it and tap yes or no.</li>
+<li>Your answer goes back. The agent does that one thing. The next one needs its own yes.</li>
+</ol>
+<p class="aside">At the computer, you can answer there instead. The first answer counts, and no answer means no.</p>
+</div>
+</article>
+<article class="story a2">
+<svg class="map" viewBox="0 0 560 476" role="img" aria-label="You write in HomeGrid on your phone. HomeGrid looks in your calendar, and may ask an AI company. The answer comes back to your phone."><path class="house" d="M140 172 346 34 552 172V462H140z"/><g transform="translate(70 92)"><path class="amber" d="M-34 30a24 24 0 0 1-2-48 34 34 0 0 1 64-6 27 27 0 0 1 8 54z"/><text y="60">AI company</text></g><g transform="translate(192 330)"><rect class="amber" x="-27" y="-48" width="54" height="96" rx="12"/><path class="dark" d="M-8 33h16v4h-16z"/><text y="78">You</text></g><g transform="translate(318 330)"><rect class="amber" x="-44" y="-44" width="88" height="88" rx="20"/><rect x="-26" y="-26" width="22" height="22" rx="5" fill="#17140f"/><rect x="-26" y="4" width="22" height="22" rx="5" fill="#17140f"/><rect x="4" y="-26" width="22" height="22" rx="5" fill="#17140f"/><rect x="4" y="4" width="22" height="22" rx="5" fill="#17140f"/><text y="72">HomeGrid</text></g><g transform="translate(482 226)" class="off"><path class="way" d="M-24 52h48M0 40v12"/><rect class="box" x="-54" y="-36" width="108" height="76" rx="10"/><text  y="9">photos</text></g><g transform="translate(482 384)" class="off"><path class="way" d="M-24 52h48M0 40v12"/><rect class="box" x="-54" y="-36" width="108" height="76" rx="10"/><text  y="9">garden</text></g><path class="way" d="M223 316H264"/><path class="tip" transform="translate(270 316) rotate(0)" d="M2 0-17-10v20z"/><path class="way" d="M306 282Q270 150 134 100"/><path class="tip" transform="translate(128 98) rotate(197)" d="M2 0-17-10v20z"/><path class="way" d="M270 348H228"/><path class="tip" transform="translate(224 348) rotate(180)" d="M2 0-17-10v20z"/><g class="dot" transform="translate(247 288)"><circle r="19"/><text y="8">1</text></g><g class="dot" transform="translate(362 290)"><circle r="19"/><text y="8">2</text></g><g class="dot" transform="translate(246 162)"><circle r="19"/><text y="8">3</text></g><g class="dot" transform="translate(247 376)"><circle r="19"/><text y="8">4</text></g></svg>
+<div>
+<h3>You ask from your phone</h3>
+<ol>
+<li>You write in the HomeGrid chat: “What is on tomorrow?”</li>
+<li>HomeGrid looks in your calendar. Short orders, such as “turn off the lights”, need no AI at all.</li>
+<li>For anything longer it asks the AI you connected: one from a company, or one on your own computer.</li>
+<li>The answer appears in the chat. If something risky would have to happen, you get a question first.</li>
+</ol>
+<p class="aside">You can also talk instead of typing. A spoken yes is enough for small changes only; the rest needs a tap.</p>
+</div>
+</article>
+<article class="story a3">
+<svg class="map" viewBox="0 0 560 476" role="img" aria-label="The agent photos sends a message to HomeGrid. HomeGrid passes it to the agent garden on another computer. The answer comes back."><path class="house" d="M140 172 346 34 552 172V462H140z"/><g transform="translate(70 92)" class="off"><path class="box" d="M-34 30a24 24 0 0 1-2-48 34 34 0 0 1 64-6 27 27 0 0 1 8 54z"/><text y="60">AI company</text></g><g transform="translate(192 330)" class="off"><rect class="box" x="-27" y="-48" width="54" height="96" rx="12"/><path class="dark" d="M-8 33h16v4h-16z"/><text y="78">You</text></g><g transform="translate(318 330)"><rect class="amber" x="-44" y="-44" width="88" height="88" rx="20"/><rect x="-26" y="-26" width="22" height="22" rx="5" fill="#17140f"/><rect x="-26" y="4" width="22" height="22" rx="5" fill="#17140f"/><rect x="4" y="-26" width="22" height="22" rx="5" fill="#17140f"/><rect x="4" y="4" width="22" height="22" rx="5" fill="#17140f"/><text y="72">HomeGrid</text></g><g transform="translate(482 226)"><path class="way" d="M-24 52h48M0 40v12"/><rect class="amber" x="-54" y="-36" width="108" height="76" rx="10"/><text class="in-amber" y="9">photos</text></g><g transform="translate(482 384)"><path class="way" d="M-24 52h48M0 40v12"/><rect class="amber" x="-54" y="-36" width="108" height="76" rx="10"/><text class="in-amber" y="9">garden</text></g><path class="way" d="M424 212Q322 206 318 276"/><path class="tip" transform="translate(318 282) rotate(91)" d="M2 0-17-10v20z"/><path class="way" d="M366 348Q390 356 414 372"/><path class="tip" transform="translate(422 378) rotate(34)" d="M2 0-17-10v20z"/><path class="way" d="M366 312Q392 300 412 268"/><path class="tip" transform="translate(416 262) rotate(-56)" d="M2 0-17-10v20z"/><g class="dot" transform="translate(482 180)"><circle r="19"/><text y="8">1</text></g><g class="dot" transform="translate(342 226)"><circle r="19"/><text y="8">2</text></g><g class="dot" transform="translate(530 350)"><circle r="19"/><text y="8">3</text></g><g class="dot" transform="translate(398 292)"><circle r="19"/><text y="8">4</text></g></svg>
+<div>
+<h3>One agent hands work to another</h3>
+<ol>
+<li>The agent photos needs a list that is on another computer. It writes to the agent there, called garden.</li>
+<li>HomeGrid passes the message on, like a post office. It adds nothing and decides nothing.</li>
+<li>The agent garden reads it as a request, not as an order. It works in its own folder. For anything else, it asks you.</li>
+<li>The answer comes back to photos, and you can read along.</li>
+</ol>
+<p class="aside">An agent can never pass on your yes. Only you can give it.</p>
+</div>
+</article>
+<article class="story a4">
+<svg class="map" viewBox="0 0 560 476" role="img" aria-label="Your phone is outside the house. A private connection leads from it straight to HomeGrid inside."><path class="house" d="M140 172 346 34 552 172V462H140z"/><g transform="translate(70 92)" class="off"><path class="box" d="M-34 30a24 24 0 0 1-2-48 34 34 0 0 1 64-6 27 27 0 0 1 8 54z"/><text y="60">AI company</text></g><g transform="translate(66 330)"><rect class="amber" x="-27" y="-48" width="54" height="96" rx="12"/><path class="dark" d="M-8 33h16v4h-16z"/><text y="78">You</text></g><g transform="translate(318 330)"><rect class="amber" x="-44" y="-44" width="88" height="88" rx="20"/><rect x="-26" y="-26" width="22" height="22" rx="5" fill="#17140f"/><rect x="-26" y="4" width="22" height="22" rx="5" fill="#17140f"/><rect x="4" y="-26" width="22" height="22" rx="5" fill="#17140f"/><rect x="4" y="4" width="22" height="22" rx="5" fill="#17140f"/><text y="72">HomeGrid</text></g><g transform="translate(482 226)" class="off"><path class="way" d="M-24 52h48M0 40v12"/><rect class="box" x="-54" y="-36" width="108" height="76" rx="10"/><text  y="9">photos</text></g><g transform="translate(482 384)" class="off"><path class="way" d="M-24 52h48M0 40v12"/><rect class="box" x="-54" y="-36" width="108" height="76" rx="10"/><text  y="9">garden</text></g><path class="way" d="M100 330H264"/><path class="tip" transform="translate(270 330) rotate(0)" d="M2 0-17-10v20z"/><g class="dot" transform="translate(66 270)"><circle r="19"/><text y="8">1</text></g><g class="dot" transform="translate(140 330)"><circle r="19"/><text y="8">2</text></g><g class="dot" transform="translate(212 330)"><circle r="19"/><text y="8">3</text></g><g class="dot" transform="translate(362 290)"><circle r="19"/><text y="8">4</text></g></svg>
+<div>
+<h3>You are away from home</h3>
+<ol>
+<li>Your phone and the computer at home both have Tailscale, an app that joins your own devices in a private network.</li>
+<li>You open the same HomeGrid page as at home. The connection goes to your house without opening it to the internet.</li>
+<li>You unlock HomeGrid with your PIN or password.</li>
+<li>Lists, calendar, chat and questions from agents are all there.</li>
+</ol>
+<p class="aside">The computer at home has to be on and online. HomeGrid does not run anywhere else.</p>
+</div>
+</article>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>The whole map</h2>
+<div class="whole">
+<svg class="map" viewBox="0 0 560 476" role="img" aria-label="A house with HomeGrid in the middle. Your phone and two computers with agents are each connected to it. An AI company is outside the house."><path class="house" d="M140 172 346 34 552 172V462H140z"/><path class="thin" d="M226 330H270M368 308 424 256M368 350 424 378M300 282Q262 156 132 104"/><g transform="translate(70 92)"><path class="amber" d="M-34 30a24 24 0 0 1-2-48 34 34 0 0 1 64-6 27 27 0 0 1 8 54z"/><text y="60">AI company</text></g><g transform="translate(192 330)"><rect class="amber" x="-27" y="-48" width="54" height="96" rx="12"/><path class="dark" d="M-8 33h16v4h-16z"/><text y="78">You</text></g><g transform="translate(318 330)"><rect class="amber" x="-44" y="-44" width="88" height="88" rx="20"/><rect x="-26" y="-26" width="22" height="22" rx="5" fill="#17140f"/><rect x="-26" y="4" width="22" height="22" rx="5" fill="#17140f"/><rect x="4" y="-26" width="22" height="22" rx="5" fill="#17140f"/><rect x="4" y="4" width="22" height="22" rx="5" fill="#17140f"/><text y="72">HomeGrid</text></g><g transform="translate(482 226)"><path class="way" d="M-24 52h48M0 40v12"/><rect class="amber" x="-54" y="-36" width="108" height="76" rx="10"/><text class="in-amber" y="9">photos</text></g><g transform="translate(482 384)"><path class="way" d="M-24 52h48M0 40v12"/><rect class="amber" x="-54" y="-36" width="108" height="76" rx="10"/><text class="in-amber" y="9">garden</text></g></svg>
+<dl>
+<dt>You</dt><dd>On a phone, a tablet, a computer or a screen on the wall. Any web browser will do.</dd>
+<dt>HomeGrid</dt><dd>One computer that stays on. It keeps your calendar and lists, and passes messages and questions on.</dd>
+<dt>Your computers, with agents</dt><dd>Here the agents do their work. The two in the picture are called photos and garden. Yours can have any name.</dd>
+<dt>An AI company</dt><dd>Most agents think with a model from a company, such as Claude from Anthropic. You can use a model on your own computer instead.</dd>
+</dl>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Who may do what</h2>
+<div class="three">
+<div><h3>Goes ahead</h3><ul>
+<li>Looking things up and answering you.</li>
+<li>Adding to a list or switching a light, when you ask HomeGrid for it.</li>
+<li>Working on a request from another agent, inside its own project folder.</li>
+</ul></div>
+<div><h3>Asks you first</h3><ul>
+<li>Buying, deleting, or sending something out.</li>
+<li>Looking at your screen or using it, every time.</li>
+<li>Whatever else you told an agent to ask about.</li>
+</ul></div>
+<div><h3>Only you</h3><ul>
+<li>Saying yes. No agent and no program can do it for you.</li>
+<li>Letting a new computer in.</li>
+<li>Typing passwords and codes.</li>
+</ul></div>
+</div>
+<p class="small">You choose for each agent how freely it works on its computer. On a looser setting it asks less, and that is your decision.</p>
+</div></section>
+
+<section class="band alt"><div class="in lists">
+<div>
+<h2>Stays at home</h2>
+<ul>
+<li>Your calendar, lists and settings, stored on your own computer.</li>
+<li>Your backups. Copy them to a second disk yourself.</li>
+<li>Messages between your agents, on their way through HomeGrid.</li>
+<li>Everything an agent reads, if it uses a model on your own computer.</li>
+</ul>
+</div>
+<div>
+<h2>Leaves the house</h2>
+<ul>
+<li>What you ask an AI company's model, and what an agent reads for it.</li>
+<li>Pictures of your screen, while such an agent may use it.</li>
+<li>Your voice, in some browsers, to turn it into text.</li>
+<li>A short line for each notification, through your phone's maker.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Good to know</h2>
+<div class="fold">
+<details><summary>How do you add a computer?</summary><p>The new computer shows a code, and so does HomeGrid. You compare them and tap yes if they are the same. Say no to a request you did not start. Each computer gets its own key, which you can take back.</p></details>
+<details><summary>What is hgcode?</summary><p>The program your agents run in, on each computer. It has a tab for every agent, checks each step an agent wants to take, and sends the questions to HomeGrid. It also works without a HomeGrid.</p></details>
+<details><summary>Can an agent use my screen?</summary><p>On a Mac or a Windows PC, if you set it up. You choose the app and the number of minutes, and you are asked every single time. One key stops it. Password fields and some apps, such as password managers, stay closed to it.</p></details>
+<details><summary>Can an agent get help?</summary><p>Yes. It can start a short-lived helper for one job. The helper never gets more rights than the agent that started it, and it ends after an hour at the latest.</p></details>
+<details><summary>Can things run without me?</summary><p>You can save a routine, such as “every day at 6:30”. Saving it is your yes for the steps in it. Risky steps still ask, every time.</p></details>
+<details><summary>Can other programs use HomeGrid?</summary><p>A program can get its own key, which opens only what you ticked, for example reading the calendar. A key can never answer a question for you.</p></details>
+<details><summary>What if HomeGrid is off?</summary><p>The agents go on working on their computers and ask you there. Messages between computers and questions on your phone do not work until HomeGrid is back.</p></details>
+</div>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Being tested now</h2>
+<p class="intro">These parts are built, but they are not in the version testers get yet.</p>
+<div class="three">
+<div><h3>An organizer</h3><p class="intro">You say roughly what you want, by chat or by voice. It asks until the request is clear, shows it to you, and gives it to the right agent.</p></div>
+<div><h3>Your yes, on another computer</h3><p class="intro">When you tap “Send it” in HomeGrid, the request reaches an agent on another computer with proof that it came from you.</p></div>
+<div><h3>Remote Control</h3><p class="intro">One button opens an agent's conversation in the Claude app too. While it is on, the conversation goes through Anthropic's servers.</p></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="in"><p><a class="back" href="../">Back to the front page</a></p><p>HomeGrid. Invite-only private beta. This page uses no cookies, trackers or outside files.</p></div></footer>
+</body>
+</html>

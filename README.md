@@ -6,7 +6,7 @@
 
 <a href="https://github.com/HomegridAI/hgcode"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/install-dark.png"><img src=".github/readme/install-light.png" width="260" alt="Install"></picture></a>
 
-<b><a href="https://hg.n8.wtf">See the page</a></b> &nbsp;·&nbsp; <b><a href="#three-steps">Three steps</a></b> &nbsp;·&nbsp; <b><a href="#what-you-need">What you need</a></b> &nbsp;·&nbsp; <b><a href="#this-repository">This repository</a></b>
+<b><a href="https://hg.n8.wtf">See the page</a></b> &nbsp;·&nbsp; <b><a href="https://hg.n8.wtf/map/">How it works</a></b> &nbsp;·&nbsp; <b><a href="#three-steps">Three steps</a></b> &nbsp;·&nbsp; <b><a href="#what-you-need">What you need</a></b> &nbsp;·&nbsp; <b><a href="#this-repository">This repository</a></b>
 
 </div>
 
@@ -33,6 +33,8 @@ HomeGrid is a home server you run yourself: the day's calendar, reminders and li
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/ask-dark.png"><img src=".github/readme/ask-light.png" width="320" alt="A question from the agent called photos: I found 214 duplicate photos. May I move them to a folder called Duplicates? Buttons: Yes, move them. No, leave them. Other."></picture></td>
 </tr>
 </table>
+
+**[See how it works, in four everyday moments](https://hg.n8.wtf/map/)**
 
 <sub>The screens are from the app. Sam, the plans and the messages are made up.</sub>
 
@@ -80,17 +82,17 @@ Nobody can push to the HomeGrid repositories but the owner. Every change arrives
 
 ## This repository
 
-It holds the page at **[hg.n8.wtf](https://hg.n8.wtf)** and nothing else: plain HTML, its own pictures and one font. No scripts, cookies, trackers or build step.
+It holds the page at **[hg.n8.wtf](https://hg.n8.wtf)**, its second page [hg.n8.wtf/map](https://hg.n8.wtf/map/), and nothing else: plain HTML, its own pictures and one font. No scripts, cookies, trackers or build step.
 
 | Where | What it is |
 |---|---|
-| [`site/`](site) | Everything that is published. The page is `site/index.html` |
+| [`site/`](site) | Everything that is published. The page is `site/index.html`, how it works is `site/map/index.html` |
 | [`Caddyfile`](Caddyfile) | How the page is served, with its security headers |
 | [`deploy.sh`](deploy.sh) | Puts `site/` on the server and checks that the page is the new one |
 | [`tools/readme/`](tools/readme) | Draws the pictures you see above, light and dark |
 | [`AGENTS.md`](AGENTS.md) | How an agent finds, proves and offers a change |
 
-**Look at it.** Open `site/index.html` in a browser.
+**Look at it.** Run `python3 -m http.server -d site 8000` and open `http://localhost:8000`.
 
 **Change it.** Fork it, make one change, prove it with pictures before and after, and send a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps. No commit may carry an AI co-author line, such as `Co-Authored-By: Claude`.
 

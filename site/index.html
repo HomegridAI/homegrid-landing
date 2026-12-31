@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Landing page for https://hg.n8.wtf. This file plus img/ and font/. Nothing is loaded from other sites.
+  Landing page for https://hg.n8.wtf. This file, map/index.html, img/ and font/. Nothing is loaded from other sites.
   Font: Geist, The Geist Project Authors, SIL Open Font License 1.1 (font/LICENSE.txt).
 -->
 <html lang="en">
@@ -36,7 +36,8 @@ code{font:.93em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 header{background:var(--wall);color:var(--wallink);--focus:var(--wallink);padding:0 max(5vw,20px) clamp(48px,6vw,80px)}
 .top{display:flex;align-items:center;gap:10px;padding:20px 0;font-weight:720;font-size:21px}
 .top svg{width:30px;height:30px}
-.tag{margin-left:auto;font-size:14px;font-weight:650;border:2px solid currentColor;border-radius:20px;padding:3px 12px}
+.how{margin-left:auto;color:inherit;font-size:16px;font-weight:650;white-space:nowrap}
+.tag{margin-left:10px;white-space:nowrap;font-size:14px;font-weight:650;border:2px solid currentColor;border-radius:20px;padding:3px 12px}
 .open{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,72px);align-items:center;padding-top:24px}
 .lead{font-size:clamp(18px,1.5vw,21px);margin-top:20px;max-width:38ch}
 .get{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;margin-top:30px}
@@ -49,6 +50,7 @@ header{background:var(--wall);color:var(--wallink);--focus:var(--wallink);paddin
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px);margin-top:44px}
 .pair p{margin-top:12px}
 .phone{max-width:300px;margin:28px auto 0;border:9px solid #0c0a07;border-radius:40px;background:#0c0a07;overflow:hidden;box-shadow:0 0 0 2px light-dark(transparent,#9a8562)}.phone img{border-radius:30px}
+.more{margin-top:44px;font-size:20px;font-weight:650}
 .small{font-size:15px;color:var(--mute);margin-top:40px}
 .alt{background:var(--band)}
 ol.steps{list-style:none;counter-reset:s;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
@@ -62,13 +64,15 @@ footer{padding:32px max(5vw,20px) 44px;border-top:1px solid var(--line);color:va
 .open,.pair,.lists,ol.steps{grid-template-columns:minmax(0,1fr)}
 .mob{left:0;width:34%}.btn{flex:1 1 100%}.note{flex-basis:100%}
 }
+@media(max-width:480px){.top{font-size:19px;gap:8px}.how{font-size:15px}.tag{font-size:13px;padding:3px 9px;margin-left:4px}}
+@media(max-width:370px){.top .tag{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 
 <header><div class="in">
-<div class="top"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--pane)"/><g fill="var(--wall)"><rect x="52" y="52" width="68" height="68" rx="14"/><rect x="136" y="52" width="68" height="68" rx="14"/><rect x="52" y="136" width="68" height="68" rx="14"/><rect x="136" y="136" width="68" height="68" rx="14"/></g></svg>HomeGrid<span class="tag">Private beta</span></div>
+<div class="top"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--pane)"/><g fill="var(--wall)"><rect x="52" y="52" width="68" height="68" rx="14"/><rect x="136" y="52" width="68" height="68" rx="14"/><rect x="52" y="136" width="68" height="68" rx="14"/><rect x="136" y="136" width="68" height="68" rx="14"/></g></svg>HomeGrid<a class="how" href="map/">How it works</a><span class="tag">Private beta</span></div>
 <div class="open">
 <div>
 <h1>Your own computer, running your home</h1>
@@ -100,6 +104,7 @@ footer{padding:32px max(5vw,20px) 44px;border-top:1px solid var(--line);color:va
 <div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="img/phone-ask-dark.webp"><img src="img/phone-ask-light.webp" width="660" height="1083" loading="lazy" alt="A question from the agent called photos: I found 214 duplicate photos. May I move them to a folder called Duplicates? Buttons: Yes, move them. No, leave them. Other."></picture></div>
 </div>
 </div>
+<p class="more"><a href="map/">See how it works, in four everyday moments</a></p>
 <p class="small">The screens are from the app. Sam, the plans and the messages are made up.</p>
 </div></section>
 
