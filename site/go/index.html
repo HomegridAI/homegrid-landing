@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Install steps to copy, for https://hg.n8.wtf/go/. No scripts: a click selects the whole command (user-select: all). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Install steps to copy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23f59e0b'/%3E%3Cpath fill='%23171412' d='M152 128h64a24 24 0 0 1 24 24v88H128v-88a24 24 0 0 1 24-24zM272 128h88a24 24 0 0 1 24 24v88H272zM128 272h112v112h-88a24 24 0 0 1-24-24zM272 272h112v88a24 24 0 0 1-24 24h-88z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Geist;src:url(../font/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#faf8f5,#14110d);--ink:light-dark(#17140f,#f6efe4);--mute:light-dark(#5d564b,#b9ae9d);--line:light-dark(#ddd5c8,#3b342a);--link:light-dark(#8a4b00,#ffb938);--card:light-dark(#fffdf9,#1f1a13)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Geist,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:40px 20px 80px}h1{font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.028em;margin:0 0 12px}
+p{margin:0;color:var(--mute)}ol{list-style:none;padding:0;margin:32px 0;counter-reset:s}
+li{counter-increment:s;padding:24px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0 0 6px}h2::before{content:counter(s) ". ";color:var(--link)}
+pre{-webkit-user-select:all;user-select:all;cursor:pointer;margin:14px 0 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;font:15px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre:hover{border-color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.get{display:block;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--link)}
+</style>
+</head>
+<body><main>
+<h1>Install steps to copy</h1>
+<p>For a Mac, in order. Click a command once to select all of it, press Command + C, then paste it in Terminal and press Enter. Open this page on the Mac itself. You need your invited GitHub account.</p>
+<ol>
+<li id="1"><h2>Two normal installers</h2><p>Download both, open them and click through.</p><a class="get" href="https://nodejs.org/en/download" rel="noreferrer">Node: choose macOS Installer (.pkg)</a><a class="get" href="https://github.com/cli/cli/releases/latest" rel="noreferrer">GitHub tool: under Assets, the file ending in macOS_universal.pkg</a></li>
+<li id="2"><h2>Claude, if your agent should think with Claude</h2><p>Skip this when you use a model on your own computer. Open a new Terminal window first. The second command lets you sign in; after that, type /exit.</p><pre tabindex="0">curl -fsSL https://claude.ai/install.sh | bash</pre><pre tabindex="0">~/.local/bin/claude</pre></li>
+<li id="3"><h2>Sign in to GitHub</h2><p>Open a new Terminal window first, so it sees what you just installed. Press Enter for every question, then finish in the browser.</p><pre tabindex="0">gh auth login --web --git-protocol https</pre></li>
+<li id="4"><h2>Get your own copy of hgcode</h2><p>It makes your private copy and downloads it.</p><pre tabindex="0">cd ~ &amp;&amp; gh repo fork HomegridAI/hgcode --clone</pre></li>
+<li id="5"><h2>Install hgcode</h2><p>It makes the hgcode command and an app icon.</p><pre tabindex="0">cd ~/hgcode &amp;&amp; node bin/hgcode.js install --app</pre></li>
+<li id="6"><h2>Start it</h2><p>A short guided setup opens. Nothing is switched on before your last yes.</p><pre tabindex="0">~/.local/bin/hgcode</pre></li>
+<li id="7"><h2>Check it</h2><p>It tests the model and the tools and says what is missing.</p><pre tabindex="0">~/.local/bin/hgcode doctor</pre></li>
+<li id="8"><h2>Get HomeGrid</h2><p>Your agent does the rest: open a new agent in this folder and paste the setup prompt from the README.</p><pre tabindex="0">cd ~ &amp;&amp; gh repo fork HomegridAI/homegrid --clone</pre><pre tabindex="0">cd ~/homegrid &amp;&amp; ~/.local/bin/hgcode</pre></li>
+</ol>
+<p>Passwords and codes stay with you: type them only where the program or website asks. Stuck? Send what Terminal shows, without any code.</p>
+</main></body></html>
