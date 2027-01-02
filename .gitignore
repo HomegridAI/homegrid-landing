@@ -2,3 +2,4 @@
 .env
 node_modules/
 pr.md
+site/go/live

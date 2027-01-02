@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- Install steps to copy, for https://hg.n8.wtf/go/. No scripts: a click selects the whole command (user-select: all). -->
+<!-- Steps to copy, for https://hg.n8.wtf/go/. Live posts come from live/, which is written on the server and is not in this repository; they are shown as text only. Without JavaScript a click still selects a whole command. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Install steps to copy</title>
+<title>Steps to copy</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23f59e0b'/%3E%3Cpath fill='%23171412' d='M152 128h64a24 24 0 0 1 24 24v88H128v-88a24 24 0 0 1 24-24zM272 128h88a24 24 0 0 1 24 24v88H272zM128 272h112v112h-88a24 24 0 0 1-24-24zM272 272h112v88a24 24 0 0 1-24 24h-88z'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Geist;src:url(../font/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -19,11 +19,21 @@ h2{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0 0 6px}h2::befor
 pre{-webkit-user-select:all;user-select:all;cursor:pointer;margin:14px 0 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;font:15px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 pre:hover{border-color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .get{display:block;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--link)}
-</style>
+h1+p{max-width:56ch}#now{margin:14px 0 0;font-size:15px}
+.post{padding:24px 0;border-top:1px solid var(--line)}.post h2::before{content:none}.post>p{white-space:pre-line;overflow-wrap:anywhere}
+.post time{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}.post.old h2{font-size:18px}
+.row{display:flex;gap:10px;align-items:stretch;margin-top:14px}.row pre{flex:1;margin:0;min-width:0}
+button{font:600 16px Geist,system-ui,sans-serif;min-width:92px;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#f59e0b;color:#17140f;cursor:pointer}button:hover{background:#ffb938}
+@media(max-width:520px){.row{flex-direction:column}}
+.pic img{display:block;max-width:100%;height:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px}#steps{margin-top:40px}#steps>h2{font-size:28px}#steps>h2::before{content:none}</style>
 </head>
 <body><main>
-<h1>Install steps to copy</h1>
-<p>For a Mac, in order. Click a command once to select all of it, press Command + C, then paste it in Terminal and press Enter. Open this page on the Mac itself. You need your invited GitHub account.</p>
+<h1>Steps to copy</h1>
+<p>Open this page on your Mac. Press Copy, paste in Terminal, press Enter. New things show up here by themselves.</p>
+<p id="now" role="status"></p>
+<div id="posts"></div>
+<section id="steps"><h2>The whole install, in order</h2>
+<p>For a Mac. You need your invited GitHub account.</p>
 <ol>
 <li id="1"><h2>Two normal installers</h2><p>Download both, open them and click through.</p><a class="get" href="https://nodejs.org/en/download" rel="noreferrer">Node: choose macOS Installer (.pkg)</a><a class="get" href="https://github.com/cli/cli/releases/latest" rel="noreferrer">GitHub tool: under Assets, the file ending in macOS_universal.pkg</a></li>
 <li id="2"><h2>Claude, if your agent should think with Claude</h2><p>Skip this when you use a model on your own computer. Open a new Terminal window first. The second command lets you sign in; after that, type /exit.</p><pre tabindex="0">curl -fsSL https://claude.ai/install.sh | bash</pre><pre tabindex="0">~/.local/bin/claude</pre></li>
@@ -35,4 +45,5 @@ pre:hover{border-color:var(--link)}:focus-visible{outline:3px solid var(--link);
 <li id="8"><h2>Get HomeGrid</h2><p>Your agent does the rest: open a new agent in this folder and paste the setup prompt from the README.</p><pre tabindex="0">cd ~ &amp;&amp; gh repo fork HomegridAI/homegrid --clone</pre><pre tabindex="0">cd ~/homegrid &amp;&amp; ~/.local/bin/hgcode</pre></li>
 </ol>
 <p>Passwords and codes stay with you: type them only where the program or website asks. Stuck? Send what Terminal shows, without any code.</p>
-</main></body></html>
+</section>
+</main><script src="app.js"></script></body></html>
